@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phbot-plugin-kit"
+version = "0.1.0"
+description = "Run and test phBot plugins outside the game: fake phBot and QtBind, pytest fixtures, hook simulator, static linter."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "phbot-plugin-kit contributors" }]
+keywords = ["phbot", "silkroad-online", "plugin", "testing", "pytest"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Pytest",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.entry-points.pytest11]
+phbot_kit = "phbot_kit.pytest_plugin"
+
+[project.scripts]
+phbot-plugin-lint = "phbot_kit.lint:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "examples"]

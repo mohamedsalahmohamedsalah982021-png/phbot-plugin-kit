@@ -1,0 +1,118 @@
+# phbot-plugin-kit - captured run
+
+Generated: 2026-12-14 04:49 UTC
+Python 3.10.12
+pytest 9.2.0
+
+## 1. Test suite
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /downloads/phbot-plugin-kit
+configfile: pyproject.toml
+testpaths: tests, examples
+plugins: phbot-plugin-kit-0.1.0, anyio-4.16.0, platformdirs-4.12.4
+collecting ... collected 65 items
+
+tests/test_fakebot.py::test_character_data_is_empty_before_login PASSED  [  1%]
+tests/test_fakebot.py::test_enter_world_then_load_character PASSED       [  3%]
+tests/test_fakebot.py::test_getters_return_none_when_unset PASSED        [  4%]
+tests/test_fakebot.py::test_party_and_monsters_are_dicts_keyed_by_id PASSED [  6%]
+tests/test_fakebot.py::test_log_and_calls_are_recorded PASSED            [  7%]
+tests/test_fakebot.py::test_fail_calls_makes_actions_fail PASSED         [  9%]
+tests/test_fakebot.py::test_chat_is_recorded_with_channel_and_recipient PASSED [ 10%]
+tests/test_fakebot.py::test_injection_records_opcode_and_bytes PASSED    [ 12%]
+tests/test_fakebot.py::test_reset_keeps_configuration PASSED             [ 13%]
+tests/test_fakebot.py::test_chat_type_constant_matches_the_documented_number PASSED [ 15%]
+tests/test_hooks.py::test_joined_game_runs_before_character_data_exists PASSED [ 16%]
+tests/test_hooks.py::test_chat_hook_is_quiet_until_the_checkbox_is_ticked PASSED [ 18%]
+tests/test_hooks.py::test_chat_hook_replies_when_enabled PASSED          [ 20%]
+tests/test_hooks.py::test_plugin_skips_its_own_message_when_it_comes_back PASSED [ 21%]
+tests/test_hooks.py::test_chat_type_is_passed_through PASSED             [ 23%]
+tests/test_hooks.py::test_packet_hooks_report_forwarding PASSED          [ 24%]
+tests/test_hooks.py::test_packet_data_arrives_as_bytes_like PASSED       [ 26%]
+tests/test_hooks.py::test_tick_counts_event_loop_calls PASSED            [ 27%]
+tests/test_hooks.py::test_script_command_gets_the_whole_line_and_returns_sleep_ms PASSED [ 29%]
+tests/test_hooks.py::test_script_command_with_too_few_arguments_logs_usage PASSED [ 30%]
+tests/test_hooks.py::test_packet_hook_returning_none_is_a_contract_error PASSED [ 32%]
+tests/test_hooks.py::test_contract_violation_can_be_recorded_instead_of_raised PASSED [ 33%]
+tests/test_hooks.py::test_finished_hook_runs_on_unload PASSED            [ 35%]
+tests/test_hooks.py::test_character_listing_passes_the_name_list PASSED  [ 36%]
+tests/test_lint.py::test_the_good_plugin_is_clean PASSED                 [ 38%]
+tests/test_lint.py::test_missing_and_non_literal_names PASSED            [ 40%]
+tests/test_lint.py::test_hook_name_typo_is_caught_with_a_suggestion PASSED [ 41%]
+tests/test_lint.py::test_wrong_hook_arity PASSED                         [ 43%]
+tests/test_lint.py::test_packet_hooks_that_can_return_none PASSED        [ 44%]
+tests/test_lint.py::test_syntax_error_becomes_a_finding PASSED           [ 46%]
+tests/test_lint.py::test_directory_lint_covers_every_file PASSED         [ 47%]
+tests/test_lint.py::test_cli_exit_codes PASSED                           [ 49%]
+tests/test_lint.py::test_cli_json_output PASSED                          [ 50%]
+tests/test_lint.py::test_cli_ignore_hides_a_rule PASSED                  [ 52%]
+tests/test_lint.py::test_packet_hook_that_always_returns_bool_is_clean PASSED [ 53%]
+tests/test_loader.py::test_loads_plugin_file_and_reads_module_level_names PASSED [ 55%]
+tests/test_loader.py::test_module_level_code_runs_against_the_fake PASSED [ 56%]
+tests/test_loader.py::test_plugin_module_gets_a_unique_name_per_load PASSED [ 58%]
+tests/test_loader.py::test_fake_modules_are_gone_after_the_harness_closes PASSED [ 60%]
+tests/test_loader.py::test_a_previous_phBot_module_is_restored PASSED    [ 61%]
+tests/test_loader.py::test_broken_plugin_raises_plugin_load_error PASSED [ 63%]
+tests/test_loader.py::test_plugin_that_raises_on_import_reports_the_traceback PASSED [ 64%]
+tests/test_loader.py::test_two_plugins_share_one_bot PASSED              [ 66%]
+tests/test_qtbind.py::test_init_returns_a_gui_named_after_the_module PASSED [ 67%]
+tests/test_qtbind.py::test_widgets_are_created_in_order PASSED           [ 69%]
+tests/test_qtbind.py::test_text_reads_a_line_edit PASSED                 [ 70%]
+tests/test_qtbind.py::test_clicking_a_checkbox_calls_the_named_callback PASSED [ 72%]
+tests/test_qtbind.py::test_clicking_a_button_calls_the_named_callback PASSED [ 73%]
+tests/test_qtbind.py::test_click_without_a_module_returns_the_callback_name PASSED [ 75%]
+tests/test_qtbind.py::test_is_checked_refuses_a_label PASSED             [ 76%]
+tests/test_qtbind.py::test_list_helpers PASSED                           [ 78%]
+tests/test_qtbind.py::test_init_with_a_hardcoded_module_name_is_refused PASSED [ 80%]
+tests/test_simulate.py::test_play_runs_steps_in_order PASSED             [ 81%]
+tests/test_simulate.py::test_dropped_packets_lists_only_false_returns PASSED [ 83%]
+tests/test_simulate.py::test_summary_is_a_readable_trace PASSED          [ 84%]
+tests/test_simulate.py::test_string_steps_and_callables_work PASSED      [ 86%]
+tests/test_simulate.py::test_unknown_step_raises PASSED                  [ 87%]
+examples/test_demo_greeter.py::test_plugin_loads_and_reports_itself PASSED [ 89%]
+examples/test_demo_greeter.py::test_greeting_waits_for_character_data PASSED [ 90%]
+examples/test_demo_greeter.py::test_greeting_is_sent_once_per_login PASSED [ 92%]
+examples/test_demo_greeter.py::test_greeting_stays_off_until_the_box_is_ticked PASSED [ 93%]
+examples/test_demo_greeter.py::test_answers_hi_in_party_chat PASSED      [ 95%]
+examples/test_demo_greeter.py::test_packet_hook_forwards_everything PASSED [ 96%]
+examples/test_demo_greeter.py::test_script_command_returns_zero PASSED   [ 98%]
+examples/test_demo_greeter.py::test_the_demo_plugin_passes_the_linter PASSED [100%]
+
+============================== 65 passed in 0.12s ==============================
+
+## 2. Linter on a clean plugin (expected exit 0)
+$ python -m phbot_kit.lint examples/demo_greeter.py tests/plugins/good_plugin.py
+
+2 file(s) checked: 0 error(s), 0 warning(s) - clean
+exit=0
+
+## 3. Linter on the broken fixtures (expected exit 1)
+$ python -m phbot_kit.lint tests/plugins
+tests/plugins/bad_hooks.py:12: PK010 error 'handel_chat' is close to the hook 'handle_chat'
+    hint: Function name looks like a misspelled hook, so phBot will never call it.
+tests/plugins/bad_hooks.py:16: PK011 error event_loop takes 1 positional parameter(s), phBot passes 0
+    hint: Hook has the wrong number of parameters.
+tests/plugins/bad_hooks.py:20: PK011 error handle_joymax takes 1 positional parameter(s), phBot passes 2
+    hint: Hook has the wrong number of parameters.
+tests/plugins/bad_hooks.py:20: PK012 error handle_joymax never returns, so phBot receives None
+    hint: A packet hook can return None. The docs describe True/False only.
+tests/plugins/bad_hooks.py:26: PK012 error handle_silkroad has a bare return
+    hint: A packet hook can return None. The docs describe True/False only.
+tests/plugins/bad_hooks.py:29: PK012 error handle_silkroad can fall off the end and return None
+    hint: A packet hook can return None. The docs describe True/False only.
+tests/plugins/bad_names.py:1: PK001 error pName is not defined at module level
+    hint: pName is missing. phBot's plugin lists and every plugin manager read it.
+tests/plugins/bad_names.py:6: PK003 error pVersion is not a literal string
+    hint: pName and pVersion must be literal strings at module level.
+tests/plugins/bad_names.py:7: PK005 warning pAuthor is not a literal string
+    hint: pAuthor and pUrl should be literal strings when present.
+tests/plugins/bad_names.py:8: PK006 warning pUrl 'not-a-url' is not an http(s) URL
+    hint: pUrl is not an http(s) URL.
+tests/plugins/bad_names.py:10: PK020 error QtBind.init's first argument is not __name__
+    hint: QtBind.init's first argument must be __name__, not a literal module name.
+
+3 file(s) checked: 9 error(s), 2 warning(s)
+exit=1
